@@ -1,18 +1,21 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.math.BigDecimal;
+
 public class Main {
 
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Order order = new Order();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger
-            // .Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        order.addLineItem(new QuantityLineItem("Keyboard", new BigDecimal("49.90"), 1));
+        order.addLineItem(new QuantityLineItem("USBCable", new BigDecimal("5.00"), 3));
+        order.addLineItem(new QuantityLineItem("Mouse", new BigDecimal("25.00"), 2));
+        order.addLineItem(new WeightLineItem("Apple", new BigDecimal("4.00"), new BigDecimal("0.75")));
+        order.addLineItem(new BundleLineItem("Medal", 5, new BigDecimal(10)));
+
+        order.addCoupon(new Coupon(BigDecimal.valueOf(-4)));
+        order.addCoupon(new Coupon(BigDecimal.valueOf(-1)));
+
+        order.printReceipt();
+        System.out.print(order.mostExpensiveLineItem().receipt());
     }
 
 }
