@@ -19,12 +19,7 @@ public class BundleLineItem implements LineItem{
 
     @Override
     public String receipt() {
-        return quantity + " " + getName() + " for " + totalCost;
-    }
-
-    @Override
-    public String getName() {
-        return name;
+        return quantity + " " + name + " for " + totalCost;
     }
 
 }

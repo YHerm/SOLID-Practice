@@ -2,14 +2,14 @@ import java.math.BigDecimal;
 
 public class Coupon {
 
-    private final BigDecimal deficit;
+    private final BigDecimal discount;
 
-    public Coupon(BigDecimal deficit) {
-        this.deficit = deficit;
+    public Coupon(BigDecimal discount) {
+        this.discount = discount;
     }
 
-    public BigDecimal getDeficit() {
-        return deficit;
+    public BigDecimal getDiscount() {
+        return discount;
     }
 
 }

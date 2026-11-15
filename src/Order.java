@@ -1,7 +1,7 @@
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 public class Order {
 
@@ -20,29 +20,33 @@ public class Order {
 
     private BigDecimal computeCoupons() {
         BigDecimal total = BigDecimal.ZERO;
-        for (Coupon coupon: coupons) {
-            total = total.add(coupon.getDeficit());
+        for (Coupon coupon : coupons) {
+            total = total.add(coupon.getDiscount());
         }
         return total;
     }
 
     private BigDecimal computeLineItems() {
         BigDecimal total = BigDecimal.ZERO;
-        for (LineItem lineItem: lineItems) {
+        for (LineItem lineItem : lineItems) {
             total = total.add(lineItem.computeTotal());
         }
         return total;
     }
 
-    public LineItem mostExpensiveLineItem() {
+    public Optional<LineItem> mostExpensiveLineItem() {
+        if (lineItems.isEmpty()) {
+            return Optional.empty();
+        }
+
         LineItem max = lineItems.get(0);
-        for (int i = 1; i< lineItems.size(); i++) {
+        for (int i = 1; i < lineItems.size(); i++) {
             LineItem current = lineItems.get(i);
             if (max.computeTotal().compareTo(current.computeTotal()) < 0) {
                 max = current;
             }
         }
-        return max;
+        return Optional.of(max);
     }
 
     public BigDecimal computeTotal() {
@@ -51,7 +55,7 @@ public class Order {
 
     public void printReceipt() {
         StringBuilder receipt = new StringBuilder();
-        for (LineItem lineItem: lineItems) {
+        for (LineItem lineItem : lineItems) {
             receipt.append(lineItem.receipt()).append("\n");
         }
 

@@ -6,6 +6,4 @@ public interface LineItem {
 
     String receipt();
 
-    String getName();
-
 }

@@ -9,13 +9,13 @@ public class Main {
         order.addLineItem(new QuantityLineItem("USBCable", new BigDecimal("5.00"), 3));
         order.addLineItem(new QuantityLineItem("Mouse", new BigDecimal("25.00"), 2));
         order.addLineItem(new WeightLineItem("Apple", new BigDecimal("4.00"), new BigDecimal("0.75")));
-        order.addLineItem(new BundleLineItem("Medal", 5, new BigDecimal(10)));
+        order.addLineItem(new BundleLineItem("Medal", 5, new BigDecimal("10")));
 
         order.addCoupon(new Coupon(BigDecimal.valueOf(-4)));
         order.addCoupon(new Coupon(BigDecimal.valueOf(-1)));
 
         order.printReceipt();
-        System.out.print(order.mostExpensiveLineItem().receipt());
+        order.mostExpensiveLineItem().ifPresent(lineItem -> System.out.println(lineItem.receipt()));
     }
 
 }

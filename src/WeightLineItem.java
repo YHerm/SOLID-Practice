@@ -19,12 +19,7 @@ public class WeightLineItem implements LineItem {
 
     @Override
     public String receipt() {
-        return getName() + " " + kg + " @ " + costForKg + "/kg = " + computeTotal();
-    }
-
-    @Override
-    public String getName() {
-        return name;
+        return name + " " + kg + " @ " + costForKg + "/kg = " + computeTotal();
     }
 
 }

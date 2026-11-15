@@ -19,12 +19,7 @@ public class QuantityLineItem implements LineItem {
 
     @Override
     public String receipt() {
-        return "Product: " + getName() + ", Cost: " + cost + ", Total: " + computeTotal();
-    }
-
-    @Override
-    public String getName() {
-        return name;
+        return "Product: " + name + ", Cost: " + cost + ", Total: " + computeTotal();
     }
 
 }
