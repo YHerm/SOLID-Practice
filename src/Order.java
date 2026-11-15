@@ -1,5 +1,5 @@
-import coupons.ICoupon;
-import items.LineItem;
+import coupons.Coupon;
+import items.Item;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -8,50 +8,27 @@ import java.util.Optional;
 
 public class Order {
 
-    private final List<LineItem> lineItems = new ArrayList<>();
-    private final List<ICoupon> coupons = new ArrayList<>();
+    private final List<Item> items = new ArrayList<>();
+    private final List<Coupon> coupons = new ArrayList<>();
 
     public Order() {}
 
-    public void addLineItem(LineItem lineItem) {
-        lineItems.add(lineItem);
+    public void addLineItem(Item item) {
+        items.add(item);
     }
 
-    public void addCoupon(ICoupon coupon) {
+    public void addCoupon(Coupon coupon) {
         coupons.add(coupon);
     }
 
-    private BigDecimal computeCoupons(BigDecimal itemsTotal) {
-        for (ICoupon coupon : coupons) {
-            itemsTotal = coupon.discount(itemsTotal);
-        }
-        return itemsTotal;
-    }
-
-    private BigDecimal computeLineItems() {
-        BigDecimal total = BigDecimal.ZERO;
-        for (LineItem lineItem : lineItems) {
-            total = total.add(lineItem.computeTotal());
-        }
-        return total;
-    }
-
-    private BigDecimal computeShipping() {
-        BigDecimal total = BigDecimal.ZERO;
-        for (LineItem lineItem : lineItems) {
-            total = total.add(lineItem.computeShippingFee());
-        }
-        return total;
-    }
-
-    public Optional<LineItem> mostExpensiveLineItem() {
-        if (lineItems.isEmpty()) {
+    public Optional<Item> mostExpensiveLineItem() {
+        if (items.isEmpty()) {
             return Optional.empty();
         }
 
-        LineItem max = lineItems.get(0);
-        for (int i = 1; i < lineItems.size(); i++) {
-            LineItem current = lineItems.get(i);
+        Item max = items.get(0);
+        for (int i = 1; i < items.size(); i++) {
+            Item current = items.get(i);
             if (max.computeTotal().compareTo(current.computeTotal()) < 0) {
                 max = current;
             }
@@ -59,22 +36,52 @@ public class Order {
         return Optional.of(max);
     }
 
+    private BigDecimal computeDiscount(BigDecimal itemsTotal) {
+        for (Coupon coupon : coupons) {
+            itemsTotal = coupon.discountFor(itemsTotal);
+        }
+        return itemsTotal;
+    }
+
+    private BigDecimal computeItemsTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Item item : items) {
+            total = total.add(item.computeTotal());
+        }
+        return total;
+    }
+
+    private BigDecimal computeShipping() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (Item item : items) {
+            total = total.add(item.computeShipping());
+        }
+        return total;
+    }
+
     public BigDecimal computeTotal() {
-        return computeCoupons(computeLineItems()).add(computeShipping());
+        return computeDiscount(computeItemsTotal()).add(computeShipping());
     }
 
     public void printReceipt() {
         StringBuilder receipt = new StringBuilder();
-        for (LineItem lineItem : lineItems) {
-            receipt.append(lineItem.receipt()).append("\n");
-        }
+        receipt.append("Receipt:\n");
+        receipt.append("-------------\n");
 
-        for (ICoupon coupon : coupons) {
+        for (Item item : items) {
+            receipt.append(item.receipt()).append("\n");
+        }
+        receipt.append("-------------\n");
+
+        for (Coupon coupon : coupons) {
             receipt.append(coupon.receipt()).append("\n");
         }
+        receipt.append("-------------\n");
 
-        receipt.append("Total no coupons: ").append(computeLineItems()).append("\n");
+        receipt.append("Total no coupons: ").append(computeItemsTotal()).append("\n");
         receipt.append("Total shipping: ").append(computeShipping()).append("\n");
+        receipt.append("-------------\n");
+
         receipt.append("Total: ").append(computeTotal()).append("\n");
 
         System.out.println(receipt);

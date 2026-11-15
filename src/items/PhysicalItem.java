@@ -2,14 +2,14 @@ package items;
 
 import java.math.BigDecimal;
 
-public interface PhysicalItem extends LineItem {
+public interface PhysicalItem extends Item {
 
     BigDecimal SHIPPING_FACTOR = new BigDecimal("1.5");
 
     BigDecimal getTotalWeight();
 
     @Override
-    default BigDecimal computeShippingFee() {
+    default BigDecimal computeShipping() {
         return getTotalWeight().multiply(SHIPPING_FACTOR);
     }
 

@@ -2,7 +2,7 @@ package coupons;
 
 import java.math.BigDecimal;
 
-public class PercentCoupon implements ICoupon {
+public class PercentCoupon implements Coupon {
 
     private final BigDecimal percent;
 
@@ -11,9 +11,9 @@ public class PercentCoupon implements ICoupon {
     }
 
     @Override
-    public BigDecimal discount(BigDecimal totalBeforeCoupon) {
-        BigDecimal downCost = totalBeforeCoupon.multiply(percent.divide(new BigDecimal(100)));
-        return totalBeforeCoupon.subtract(downCost);
+    public BigDecimal discountFor(BigDecimal total) {
+        BigDecimal downCost = total.multiply(percent.divide(new BigDecimal(100)));
+        return total.subtract(downCost);
     }
 
     @Override

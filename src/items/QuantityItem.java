@@ -2,14 +2,14 @@ package items;
 
 import java.math.BigDecimal;
 
-public class QuantityLineItem implements PhysicalItem {
+public class QuantityItem implements PhysicalItem {
 
     private final String name;
     private final BigDecimal cost;
     private final int quantity;
     private final BigDecimal weight;
 
-    public QuantityLineItem(String name, BigDecimal cost, int quantity, BigDecimal weight) {
+    public QuantityItem(String name, BigDecimal cost, int quantity, BigDecimal weight) {
         this.name = name;
         this.cost = cost;
         this.quantity = quantity;

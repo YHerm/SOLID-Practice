@@ -2,10 +2,10 @@ package items;
 
 import java.math.BigDecimal;
 
-public interface DigitalItem extends LineItem {
+public interface DigitalItem extends Item {
 
     @Override
-    default BigDecimal computeShippingFee() {
+    default BigDecimal computeShipping() {
         return BigDecimal.ZERO;
     }
 
