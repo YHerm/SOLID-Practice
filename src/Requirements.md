@@ -16,3 +16,8 @@ Level 3:
 Problems:
 - order manage coupons and items
 
+Level 4:
+- percentage discount (10%)
+- weight for items
+- digital items have no weight and aren't shipped
+- shipping fee: 1.5 per KG

@@ -1,6 +1,8 @@
+package items;
+
 import java.math.BigDecimal;
 
-public class WeightLineItem implements LineItem {
+public class WeightLineItem implements PhysicalItem {
 
     private final String name;
     private final BigDecimal costForKg;
@@ -20,6 +22,11 @@ public class WeightLineItem implements LineItem {
     @Override
     public String receipt() {
         return name + " " + kg + " @ " + costForKg + "/kg = " + computeTotal();
+    }
+
+    @Override
+    public BigDecimal getTotalWeight() {
+        return kg;
     }
 
 }

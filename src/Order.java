@@ -1,3 +1,6 @@
+import coupons.ICoupon;
+import items.LineItem;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -6,7 +9,7 @@ import java.util.Optional;
 public class Order {
 
     private final List<LineItem> lineItems = new ArrayList<>();
-    private final List<Coupon> coupons = new ArrayList<>();
+    private final List<ICoupon> coupons = new ArrayList<>();
 
     public Order() {}
 
@@ -14,22 +17,29 @@ public class Order {
         lineItems.add(lineItem);
     }
 
-    public void addCoupon(Coupon coupon) {
+    public void addCoupon(ICoupon coupon) {
         coupons.add(coupon);
     }
 
-    private BigDecimal computeCoupons() {
-        BigDecimal total = BigDecimal.ZERO;
-        for (Coupon coupon : coupons) {
-            total = total.add(coupon.getDiscount());
+    private BigDecimal computeCoupons(BigDecimal itemsTotal) {
+        for (ICoupon coupon : coupons) {
+            itemsTotal = coupon.discount(itemsTotal);
         }
-        return total;
+        return itemsTotal;
     }
 
     private BigDecimal computeLineItems() {
         BigDecimal total = BigDecimal.ZERO;
         for (LineItem lineItem : lineItems) {
             total = total.add(lineItem.computeTotal());
+        }
+        return total;
+    }
+
+    private BigDecimal computeShipping() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (LineItem lineItem : lineItems) {
+            total = total.add(lineItem.computeShippingFee());
         }
         return total;
     }
@@ -50,7 +60,7 @@ public class Order {
     }
 
     public BigDecimal computeTotal() {
-        return computeLineItems().add(computeCoupons());
+        return computeCoupons(computeLineItems()).add(computeShipping());
     }
 
     public void printReceipt() {
@@ -59,9 +69,13 @@ public class Order {
             receipt.append(lineItem.receipt()).append("\n");
         }
 
+        for (ICoupon coupon : coupons) {
+            receipt.append(coupon.receipt()).append("\n");
+        }
+
         receipt.append("Total no coupons: ").append(computeLineItems()).append("\n");
-        receipt.append("Total coupons: ").append(computeCoupons()).append("\n");
-        receipt.append("Total: ").append(computeTotal());
+        receipt.append("Total shipping: ").append(computeShipping()).append("\n");
+        receipt.append("Total: ").append(computeTotal()).append("\n");
 
         System.out.println(receipt);
     }
