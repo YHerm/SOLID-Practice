@@ -1,4 +1,4 @@
-package items;
+package order.items;
 
 import java.math.BigDecimal;
 

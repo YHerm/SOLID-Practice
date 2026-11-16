@@ -1,5 +1,5 @@
 A ParkingLot has a fixed capacity (say 3 spots for the demo).
-A car enters and receives a ticket that records the license plate and entry time.
-When the car leaves, the system takes the ticket and computes the fee: 2.00 per started hour (so 61 minutes costs 4.00).
+A car enters and receives a basicTicket that records the license plate and entry time.
+When the car leaves, the system takes the basicTicket and computes the fee: 2.00 per started hour (so 61 minutes costs 4.00).
 If the lot is full, entry is rejected.
-A car can’t enter twice, and an unknown ticket can’t be used to exit.
+A car can’t enter twice, and an unknown basicTicket can’t be used to exit.

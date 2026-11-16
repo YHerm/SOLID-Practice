@@ -1,4 +1,4 @@
-package parkinglot;
+package parkinglot.exceptions;
 
 public class ParkingLotFull extends RuntimeException {
 

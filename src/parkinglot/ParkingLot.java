@@ -1,5 +1,9 @@
 package parkinglot;
 
+import parkinglot.exceptions.AlreadyParked;
+import parkinglot.exceptions.ParkingLotFull;
+import parkinglot.exceptions.UnknownTicket;
+
 import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -14,31 +18,27 @@ public class ParkingLot {
         this.capacity = capacity;
     }
 
-    public Ticket enter(int license) throws ParkingLotFull {
+    public Ticket enter(String license) throws ParkingLotFull {
         if (tickets.size() == capacity) {
             throw new ParkingLotFull();
         }
 
-        if (tickets.stream().anyMatch((ticket) -> ticket.getLicense() == license)) {
-            throw new ParkingLotFull();
+        if (tickets.stream().anyMatch((basicTicket) -> basicTicket.license().equals(license))) {
+            throw new AlreadyParked();
         }
 
-        Ticket ticket = new Ticket(LocalTime.now().minusHours(1), license);
-        tickets.add(ticket);
-        return ticket;
+        Ticket newTicket = new Ticket(license, LocalTime.now());
+        tickets.add(newTicket);
+        return newTicket;
     }
 
     public BigDecimal exit(Ticket ticket) throws UnknownTicket {
-        boolean known = false;
-        for (Ticket knowntTicket: tickets) {
-            known |= knowntTicket.equals(ticket);
+        if (!tickets.contains(ticket)) {
+            throw new UnknownTicket(ticket.license());
         }
 
-        if (!known) {
-            throw new UnknownTicket(ticket.getLicense());
-        }
-
-        return ticket.fee();
+        tickets.remove(ticket);
+        return new BigDecimal(0);
     }
 
 

@@ -1,5 +1,7 @@
-import coupons.Coupon;
-import items.Item;
+package order;
+
+import order.coupons.Coupon;
+import order.items.Item;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -78,7 +80,7 @@ public class Order {
         }
         receipt.append("-------------\n");
 
-        receipt.append("Total no coupons: ").append(computeItemsTotal()).append("\n");
+        receipt.append("Total no order.coupons: ").append(computeItemsTotal()).append("\n");
         receipt.append("Total shipping: ").append(computeShipping()).append("\n");
         receipt.append("-------------\n");
 

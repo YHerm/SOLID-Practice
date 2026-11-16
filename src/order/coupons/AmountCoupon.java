@@ -1,4 +1,4 @@
-package coupons;
+package order.coupons;
 
 import java.math.BigDecimal;
 

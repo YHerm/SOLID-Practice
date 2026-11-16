@@ -1,8 +1,10 @@
-import coupons.AmountCoupon;
-import coupons.PercentCoupon;
-import items.BundleItem;
-import items.QuantityItem;
-import items.WeightItem;
+package order;
+
+import order.coupons.PercentCoupon;
+import order.coupons.AmountCoupon;
+import order.items.BundleItem;
+import order.items.QuantityItem;
+import order.items.WeightItem;
 
 import java.math.BigDecimal;
 
